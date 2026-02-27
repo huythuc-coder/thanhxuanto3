@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chiếc hộp kí ức của tổ 3</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background: linear-gradient(#b3e5fc, #81d4fa);
+    min-height:100vh;
+}
+
+/* ===== MỞ RƯƠNG ===== */
+#open{
+    display:none;
+}
+
+.intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(#b3e5fc, #81d4fa);
+    z-index:10;
+    transition:1s;
+}
+
+.chest{
+    width:280px;
+    cursor:pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+.main{
+    opacity:0;
+    transform: scale(0.95);
+    transition:1.2s;
+    padding:40px 20px;
+    text-align:center;
+}
+
+#open:checked ~ .intro{
+    opacity:0;
+    transform: scale(1.2);
+    pointer-events:none;
+}
+
+#open:checked ~ .main{
+    opacity:1;
+    transform: scale(1);
+}
+
+h1{
+    font-size:40px;
+    color:#01579b;
+    margin-bottom:30px;
+}
+
+.section{
+    background: rgba(255,255,255,0.92);
+    border-radius:20px;
+    padding:30px;
+    margin:25px auto;
+    max-width:1000px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.section h2{
+    color:#0277bd;
+    margin-bottom:12px;
+}
+
+.section p{
+    font-size:18px;
+    color:#333;
+}
+
+/* ===== 12 ẢNH ===== */
+.photo-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap:18px;
+    margin-top:20px;
+}
+
+.photo-grid img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.3s;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.photo-grid img:hover{
+    transform:scale(1.05);
+}
+
+video{
+    max-width:100%;
+    border-radius:15px;
+    margin-top:10px;
+}
+
+/* ===== THƯ ===== */
+input[name="member"]{
+    display:none;
+}
+
+.member-buttons{
+    margin-top:15px;
+}
+
+.member-buttons label{
+    display:inline-block;
+    background:white;
+    padding:8px 15px;
+    margin:5px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    color:#0277bd;
+    transition:0.3s;
+}
+
+.member-buttons label:hover{
+    background:#0277bd;
+    color:white;
+}
+
+.letter-content{
+    margin-top:20px;
+    text-align:left;
+}
+
+.content{
+    display:none;
+    padding:20px;
+    background:#e1f5fe;
+    border-radius:15px;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+#m1:checked ~ .main .c1,
+#m2:checked ~ .main .c2,
+#m3:checked ~ .main .c3,
+#m4:checked ~ .main .c4,
+#m5:checked ~ .main .c5,
+#m6:checked ~ .main .c6,
+#m7:checked ~ .main .c7,
+#m8:checked ~ .main .c8,
+#m9:checked ~ .main .c9,
+#m10:checked ~ .main .c10,
+#m11:checked ~ .main .c11,
+#m12:checked ~ .main .c12{
+    display:block;
+}
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="open">
+
+<!-- RADIO -->
+<input type="radio" name="member" id="m1">
+<input type="radio" name="member" id="m2">
+<input type="radio" name="member" id="m3">
+<input type="radio" name="member" id="m4">
+<input type="radio" name="member" id="m5">
+<input type="radio" name="member" id="m6">
+<input type="radio" name="member" id="m7">
+<input type="radio" name="member" id="m8">
+<input type="radio" name="member" id="m9">
+<input type="radio" name="member" id="m10">
+<input type="radio" name="member" id="m11">
+<input type="radio" name="member" id="m12">
+
+<label for="open" class="intro">
+    <img src="chest.png" class="chest">
+</label>
+
+<div class="main">
+
+<h1>Chiếc hộp kí ức của tổ 3</h1>
+
+<!-- ẢNH -->
+<div class="section">
+    <h2>📖 Cuốn sách thanh xuân</h2>
+    <p>"Những khoảnh khắc 2023 – 2026"</p>
+
+    <div class="photo-grid">
+        <img src="to3-1.jpg">
+        <img src="to3-2.jpg">
+        <img src="to3-3.jpg">
+        <img src="to3-4.jpg">
+        <img src="to3-5.jpg">
+        <img src="to3-6.jpg">
+        <img src="to3voicohai.jpg">
+        <img src="traidepto3.jpg">
+        <img src="dolop.jpg">
+        <img src="dicf.jpg">
+        <img src="hamxe.jpg">
+        <img src="micay.jpg">
+    </div>
+</div>
+
+<!-- VIDEO -->
+<div class="section">
+    <h2>🎬 Thước phim thanh xuân</h2>
+    <video controls src="thanhxuan1.mp4"></video>
+    <br><br>
+    <video controls src="memory.mp4"></video>
+</div>
+
+<!-- THƯ -->
+<div class="section">
+    <h2>✉️ Lá thư bí ẩn</h2>
+    <p>Chọn tên một thành viên để mở thư 💙</p>
+
+    <div class="member-buttons">
+        <label for="m1">Mỹ Duyên</label>
+        <label for="m2">Văn Hưng</label>
+        <label for="m3">Công Vỹ</label>
+        <label for="m4">Bá Nhân</label>
+        <label for="m5">Phương Nhi</label>
+        <label for="m6">Hoàng Quý</label>
+        <label for="m7">Kim Chi</label>
+        <label for="m8">Quang Khải</label>
+        <label for="m9">Hoàng Long</label>
+        <label for="m10">Kim Phúc</label>
+        <label for="m11">Huy Thức</label>
+        <label for="m12">Phú Nghĩa</label>
+    </div>
+
+    <div class="letter-content">
+        <div class="content c1">Ba năm cấp ba — nghe thì dài, mà trôi qua nhanh đến mức nhiều khi chưa kịp nhận ra. Từ những ngày đầu còn ngại ngùng, nói chuyện còn xa lạ, đến lúc tụi mình có thể thoải mái cười đùa, tám chuyện, hay đơn giản chỉ là ngồi cạnh nhau trong những tiết học dài — tất cả đều trở thành điều quen thuộc.
+
+Tổ 3 đối với tui không chỉ là vị trí trong lớp, mà là nơi chứa đầy những ký ức nhỏ nhặt nhưng đáng nhớ: những lần cùng nhau cố gắng, những khoảnh khắc vô tri nhưng vui hết nấc, và cả những lúc im lặng mà vẫn thấy có người bên cạnh.
+
+Rồi sẽ có ngày tụi mình rời khỏi lớp học này, mỗi đứa bước theo con đường riêng. Chỉ mong rằng dù thời gian có trôi xa đến đâu, tụi mình vẫn nhớ rằng đã từng có ba năm cùng ngồi chung một tổ — một khoảng thời gian rất thật, rất đẹp trong tuổi trẻ.
+
+— Tụi mình đã từng ở đây cùng nhau ❤️</div>
+
+        <div class="content c2">Thanh xuân của chúng ta là những ngày cùng nhau học tập, làm việc và sẻ chia biết bao kỷ niệm đáng nhớ. Đó là những buổi cười nói rộn ràng, những lần cùng nhau cố gắng vượt qua khó khăn và cả những khoảnh khắc im lặng nhưng đầy thấu hiểu.
+Cảm ơn Tổ 3 vì đã tạo nên một quãng thời gian thật đẹp – nơi mỗi người đều góp một phần để thanh xuân trở nên ý nghĩa hơn. Dù sau này mỗi người có một hướng đi riêng, mong rằng chúng ta vẫn luôn nhớ về nhau với nụ cười và niềm tự hào.
+Thương chúc Tổ 3 luôn giữ mãi tinh thần đoàn kết và nhiệt huyết của những ngày thanh xuân ấy.
+</div>
+        <div class="content c3">Nghĩ lại thì không có gì ghê gớm, chỉ là một nhóm người tình cờ được xếp chung một tổ, vậy mà lại thành một phần ký ức khó quên nhất. Thanh xuân không phải điều gì to tát, chỉ là những ngày bình thường bên nhau, nhưng vì là “tụi mình” nên nó thành đặc biệt.</div>
+        <div class="content c4">Gửi Tổ 3 - Cảm ơn các thành viên đã cùng mình trải qua ba năm THPT rực rỡ, đã cùng nhau sát cánh trước những vui buồn. Chúc cả tổ may mắn và giữ cho bản thân tinh thần thép, để thời gian tới bước vào kỳ thi Tốt Nghiệp, làm bài thật tốt, "bút sa là đúng, khoanh đâu trúng đó". Hy vọng tất cả chúng mình đều sẽ chạm tay vào nguyện vọng 1 và cùng nhau tỏa sáng lung linh. Tổ 3 cố lên, thi là đậu! 🎓✨
+    From Bá Nhân with love 💌</div>
+        <div class="content c5">xinn chaooo... há há phuongnhyy đâyyy. Có lẽ ba năm cấp 3 nghe có vẻ dài nhưng h nhìn lại thì sao nó có vẻ trôi nhanh đến thế nhỉ. Mới đâu đầu năm lớp 10 đây mà giờ đã là 12 ròi, chúng ta cũng đã gắn bó với nhau 3 năm ròi đó há há:) Thật ra xàm xàm xíu chớ tui muốn nói là tui cảm ơn các bạn rất nhiều vì đã nằm trong 1 phần thanh xuân của tui, cảm ơn vì luôn giúp đỡ toi mọi lúc. Mặc dù vẫn có nhiều lúc cãi nhau nhưng sau hôm đấy thì chúng ta lại vẫn vui vẻ với nhau như trước. Cảm ơn vì đã không gay gắt với nhau mà luôn nhẹ nhàng với nhau. Yêu cái tổ này, yêu các bạn rấc nhiuuu. 
+ Đỗ Nv1 hết nheeee 💌
+phờ rôm phuongnhy with luvvv🐼❤</div>
+        <div class="content c6">Dear tổ 3
+
+Cảm ơn mỗi người vì đã là một màu sắc riêng biệt giúp Tổ 3 của chúng ta không bao giờ nhàm chán. Dù sắp tới mỗi người có một hướng đi riêng, mình hy vọng chúng ta sẽ không quên những chỗ ngồi thân thuộc và những tiếng cười đã có cùng nhau. Chúc mọi người luôn tỏa sáng trên con đường mình chọn!
+
+Signature,
+Hoàng Quý</div>
+        <div class="content c7">Gửi tổ thân yêu của mình ❤️
+Thời gian trôi nhanh quá các bạn nhỉ? Mới ngày nào chúng ta còn bỡ ngỡ bước vào lớp 10, vậy mà giờ đây cả tổ đã cùng nhau đi đến những tháng cuối cùng của năm 12. Mình viết những dòng này không chỉ để nhìn lại chặng đường chúng ta đã đi qua, mà còn để gửi gắm những lời chúc chân thành nhất đến tất cả mọi người trước bước ngoặt lớn của cuộc đời.
+
+Nhìn lại hành trình vừa qua,mình cảm thấy thật may mắn khi được là một phần của tổ mình.Chúng ta đã cùng nhau trải qua biết bao kỉ niệm: từ những giờ truy bài căng thẳng, cho đến những tiếng cười giòn tan trong giờ học hay những lúc "chia ngọt sẻ bùi" từng gói bánh, viên kẹo.Cảm ơn mọi người vì đã luôn đoàn kết, giúp đỡ nhau trong học tập. Dù sau này mỗi người một hướng đi khác nhau, mình vẫn mong rằng chúng ta sẽ luôn nhớ về quãng thời gian thanh xuân này.
+
+Chúc cho cả tổ mình bước vào kì thi sắp tới với cái đầu lạnh, trái tim nóng và 1 chút may mắn từ vũ trụ.Mong rằng tất cả chúng ta đều đỗ NV1 vào đúng ngôi trường mình mơ ước để sau này còn tự hào nói:" Ngày đó tụi mình học chung 1 tổ đó!"
+
+Thương và trân trọng rất nhiều!</div>
+        <div class="content c8">Thân gửi tổ 3,
+
+Thời gian học tập cùng nhau dưới mái trường THPT Võ Nguyên Giáp đã để lại trong mình nhiều kỉ niệm đáng nhớ. Tổ 3 đối với mình không chỉ là một vị trí trong lớp, một nơi học tập mà còn là nơi chúng ta chia sẻ niềm vui, nỗi buồn và giúp đỡ nhau trong những lúc khó khăn.
+
+Mình rất vui và tự hào khi được là một thành viên của tổ 3. Mong rằng sau này, dù mỗi người có con đường riêng, chúng ta vẫn luôn nhớ về nhau và về quãng thời gian học trò này.
+
+Hi vọng rằng chúng ta vẫn có thể gặp lại nhau và tiếp tục đồng hành cùng nhau trên những chặng đường mới của cuộc sống.</div>
+        <div class="content c9">Gửi Tổ 3 thân thương,
+
+Ba năm cấp 3 trôi qua tuy ngắn nhưng đã để lại trong mình rất nhiều kỷ niệm đẹp bên mọi người. Từ những ngày còn xa lạ đến khi gắn bó, chúng ta đã cùng học tập, cùng vui cười và cùng trưởng thành.
+Cảm ơn Tổ 3 vì đã trở thành một phần thanh xuân đáng nhớ của mình.
+Chúc tất cả chúng ta sau này dù mỗi người một con đường vẫn luôn nhớ về nhau.
+
+Thân mến,
+Bùi Hoàng Long</div>
+        <div class="content c10">Gửi đến các bạn Tổ 3 thân mến, Cảm ơn mọi người đã luôn đoàn kết, hỗ trợ và cùng nhau cố gắng trong học tập cũng như hoạt động chung. Mong rằng chúng ta sẽ tiếp tục giữ vững tinh thần trách nhiệm và đạt được nhiều thành tích tốt hơn nữa.
+
+Thân ái ❤</div>
+        <div class="content c11">Ba năm học trôi qua thật nhanh, nhưng những kỷ niệm chúng ta có với nhau chắc chắn sẽ còn ở lại rất lâu. Cảm ơn các bạn vì đã luôn đồng hành, sẻ chia và cùng nhau cố gắng trong từng tiết học, từng hoạt động của lớp. Nhờ có sự đoàn kết và tinh thần trách nhiệm của mỗi người, Tổ 3 chúng ta mới có thể vững vàng và tiến bộ từng ngày.
+
+Mong rằng trong chặng đường sắp tới, dù mỗi người có một hướng đi riêng, chúng ta vẫn sẽ giữ mãi sự gắn bó này, tiếp tục nỗ lực hết mình và đạt được thật nhiều thành công. Chúc tất cả chúng ta luôn tự tin, mạnh mẽ và không ngừng ước mơ.
+
+Thân ái 💙</div>
+        <div class="content c12">Ba năm ngồi chung một tổ là khoảng thời gian không quá nổi bật, nhưng lại đủ dài để trở thành một phần quen thuộc trong cuộc sống mỗi ngày. Đa phần chỉ là những buổi học bình thường, những lần cùng hoàn thành bài tập, cùng trải qua những kỳ kiểm tra, và đôi khi là những cuộc trò chuyện ngắn giữa giờ. Những điều nhỏ nhặt đó, nhìn lại mới thấy, chính là cách tụi mình đã đồng hành cùng nhau trong suốt một giai đoạn quan trọng.
+
+Sắp tới, mỗi người sẽ bước sang một hướng đi khác. Có thể môi trường mới sẽ khác hoàn toàn, nhịp sống cũng thay đổi. Nhưng hy vọng rằng những trải nghiệm đã có sẽ giúp mỗi người vững vàng hơn khi bắt đầu chặng đường mới.
+
+Chúc tất cả mọi người gặp nhiều may mắn, giữ được sự kiên trì khi đối mặt với khó khăn, và tìm được con đường phù hợp với chính mình. Dù sau này mỗi người ở một nơi, mong rằng ai cũng có thể nhìn lại quãng thời gian này như một phần bình thường nhưng đáng giá của tuổi trẻ.
+
+Chúc mọi người thuận lợi trong chặng đường phía trước.</div>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
